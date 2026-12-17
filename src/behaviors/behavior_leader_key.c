@@ -113,6 +113,19 @@ void deactivate_leader_key() {
     is_undecided = false;
 };
 
+// For status displays: -1 while no sequence is pending, otherwise the split source that pressed
+// the leader key (UINT8_MAX = this device, which is also where combos fire).
+int zmk_leader_active_source(void) {
+    if (!is_undecided) {
+        return -1;
+    }
+#if IS_ENABLED(CONFIG_ZMK_SPLIT)
+    return source;
+#else
+    return UINT8_MAX;
+#endif
+}
+
 // This function compares two key parameters and returns true if they are equal. To be equal, the
 // modifier bit mask of the second argument along with any explicit modifiers must weakly contain
 // the one of the first argument.
